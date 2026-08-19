@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="stylesheet" href="style.css" />
+	<link rel="icon" href="assets/Screenshot%202026-08-19%20133728.png" />
+	<title>EVEE CENTER SAMUNDERI</title>
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<a href="#home" class="logo">
+				<img src="assets/Screenshot%202026-08-19%20133728.png" alt="EVEE CENTER logo" />
+			</a>
+			<div class="header-center">
+				<input id="search" class="search" placeholder="Search models, e.g. Scooty" />
+				<nav class="nav">
+					<a href="#home">Home</a>
+					<a href="#products">Products</a>
+					<a href="#contact">Contact</a>
+				</nav>
+			</div>
+			<div class="header-actions">
+				<div class="cart">Cart: <span id="cart-count">0</span></div>
+				<button class="btn" id="login-btn">Login</button>
+				<button id="open-cart" class="btn">View Cart</button>
+				<button class="btn" id="register-btn">Register</button>
+				<div id="user-greet" style="display:none"></div>
+			</div>
+		</div>
+	</header>
+
+	<main>
+		<section id="home" class="hero">
+			<div class="container hero-inner">
+				<div>
+					<h2>EVEE CENTER SAMUNDRI — Electric mobility for your city</h2>
+					<p>Discover reliable electric scooters and e-bikes. Test ride, compare features, and get financing options. Fast support and local service in Samundri.</p>
+					<div style="display:flex;gap:0.6rem;margin-top:1rem;align-items:center">
+						<a class="btn primary" href="#products">Shop Models</a>
+						<a class="btn secondary" href="#contact">Contact Us</a>
+					</div>
+				</div>
+				<div class="hero-illustration" aria-hidden="true">
+					<div id="threejs" style="width:760px;height:480px;position:relative">
+						<button id="go-buy" class="btn" style="position:absolute;right:16px;bottom:16px;background:#ff6b6b;color:#fff;border:none">Go Buy</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="products" class="container products-section">
+			<h3>Featured Models</h3>
+			<div class="product-grid">
+				<article class="card">
+					<div class="card-media">
+						<img src="assets/Screenshot 2026-08-19 133728.png" alt="Evee Bite" style="max-height:120px;object-fit:contain" />
+					</div>
+					<div class="card-body">
+						<h4>Evee Bite</h4>
+						<p class="muted">Ideal city commuter — 60 km range, quick charge.</p>
+						<div class="price">₹39,999</div>
+						<button class="btn buy" data-id="evee-bite">Buy</button>
+					</div>
+				</article>
+
+				<article class="card">
+					<div class="card-media">
+						<img src="assets/Screenshot 2026-08-19 133728.png" alt="Evee Scooty" style="max-height:120px;object-fit:contain" />
+					</div>
+					<div class="card-body">
+						<h4>Evee Scooty</h4>
+						<p class="muted">Compact and nimble — 50 km range, low maintenance.</p>
+						<div class="price">₹29,999</div>
+						<button class="btn buy" data-id="evee-scooty">Buy</button>
+					</div>
+				</article>
+
+				<article class="card">
+					<div class="card-media">
+						<img src="assets/Screenshot 2026-08-19 133728.png" alt="Evee Pro" style="max-height:120px;object-fit:contain" />
+					</div>
+					<div class="card-body">
+						<h4>Evee Pro</h4>
+						<p class="muted">Extended range and extra power — 120 km range.</p>
+						<div class="price">₹59,999</div>
+						<button class="btn buy" data-id="evee-pro">Buy</button>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		<!-- Product detail modal -->
+		<div id="product-modal" class="modal" aria-hidden="true">
+			<div class="modal-content">
+				<button class="modal-close" id="modal-close">×</button>
+				<h4 id="modal-title">Model</h4>
+				<div id="modal-body"></div>
+				<div style="margin-top:1rem;display:flex;gap:0.5rem;align-items:center">
+					<a id="modal-call" class="btn" href="tel:+923007263467">Call +92 3007263467</a>
+					<button id="modal-add-contact" class="btn">Add Contact</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Auth modals -->
+		<div id="auth-modal" class="modal" aria-hidden="true">
+			<div class="modal-content">
+				<button class="modal-close" id="auth-close">×</button>
+				<div id="auth-forms">
+					<form id="login-form" class="auth-form">
+						<h4>Login</h4>
+						<label>Email<input id="login-email" type="email" required /></label>
+						<label>Password<input id="login-pass" type="password" required /></label>
+						<button class="btn primary" type="submit">Login</button>
+					</form>
+					<form id="register-form" class="auth-form" style="display:none">
+						<h4>Register</h4>
+						<label>Name<input id="reg-name" type="text" required /></label>
+						<label>Email<input id="reg-email" type="email" required /></label>
+						<label>Password<input id="reg-pass" type="password" required /></label>
+						<button class="btn primary" type="submit">Register</button>
+					</form>
+					<div style="margin-top:0.6rem">
+						<button id="show-login" class="btn">Show Login</button>
+						<button id="show-register" class="btn">Show Register</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Cart / Checkout modal -->
+		<div id="cart-modal" class="modal" aria-hidden="true">
+			<div class="modal-content">
+				<button class="modal-close" id="cart-close">×</button>
+				<h4>Your Cart</h4>
+				<div id="cart-items" style="min-height:80px"></div>
+				<div style="margin-top:0.8rem">
+					<strong>Total:</strong> <span id="cart-total">₹0</span>
+				</div>
+				<form id="checkout-form" style="margin-top:0.8rem">
+					<label>Name<input id="checkout-name" required /></label>
+					<label>Phone<input id="checkout-phone" required /></label>
+					<label>Address<textarea id="checkout-address" rows="2"></textarea></label>
+					<div style="display:flex;gap:0.5rem;margin-top:0.5rem">
+						<button class="btn primary" type="submit">Place Order</button>
+						<button class="btn" type="button" id="clear-cart">Clear Cart</button>
+					</div>
+					<div id="order-status" class="form-status" style="margin-top:0.6rem"></div>
+				</form>
+			</div>
+		</div>
+
+		<section id="contact" class="container contact-section">
+			<h3>Contact / Enquiry</h3>
+			<form id="contact-form" class="contact-form">
+				<label>
+					Name
+					<input type="text" name="name" id="name" required />
+				</label>
+				<label>
+					Email
+					<input type="email" name="email" id="email" required />
+				</label>
+				<label>
+					Phone
+					<input type="tel" name="phone" id="phone" required />
+				</label>
+				<label>
+					Address
+					<input type="text" name="address" id="address" />
+				</label>
+				<label>
+					City
+					<input type="text" name="city" id="city" />
+				</label>
+				<!-- We do not collect passwords for safety -->
+				<label>
+					Message
+					<textarea name="message" id="message" rows="4" required></textarea>
+				</label>
+				<div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+					<button class="btn primary" type="submit">Send Enquiry</button>
+					<a class="btn" href="tel:+923007263467" id="call-btn">Call +92 3007263467</a>
+					<button class="btn" type="button" id="add-contact">Add Contact</button>
+				</div>
+				<div id="form-status" class="form-status" aria-live="polite"></div>
+			</form>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+			<div>
+				<h4>EVEE CENTER SAMUNDERI</h4>
+				<p style="margin:0.2rem 0;color:var(--muted)">Local showroom & service — Samundri</p>
+			</div>
+			<div>
+				<p style="margin:0">Call/WhatsApp: <strong>+92 3007263467</strong></p>
+				<p style="margin:0;color:var(--muted)">© <span id="year"></span> EVEE CENTER SAMUNDERI</p>
+			</div>
+		</div>
+	</footer>
+
+	<script src="script.js"></script>
+</body>
+</html>
